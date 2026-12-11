@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+/* Design tokens. Orange = shopping, violet = anything the AI does, near-black = main buttons. */
+@theme {
+  --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #18181b;
+  --color-ink-soft: #52525b;
+  --color-ink-faint: #a1a1aa;
+  --color-canvas: #f4f5f7;
+  --color-line: #e7e7ea;
+
+  --color-ember-50: #fff4ef;
+  --color-ember-100: #ffe3d6;
+  --color-ember-500: #f4511e;
+  --color-ember-600: #dc4413;
+  --color-ember-700: #b4360e;
+
+  --color-ai-50: #f3f0ff;
+  --color-ai-100: #e6e0ff;
+  --color-ai-500: #6b4eff;
+  --color-ai-600: #5a3df0;
+  --color-ai-700: #4527c9;
+
+  --color-leaf-50: #ecfaf2;
+  --color-leaf-600: #0f8a45;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { @apply bg-canvas text-ink font-sans antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { outline: 2px solid var(--color-ai-500); outline-offset: 2px; }
+  input, textarea, select { @apply text-ink; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 h-11 text-sm font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none whitespace-nowrap; }
+  .btn-sm { @apply h-9 px-4 text-[13px]; }
+  .btn-dark { @apply bg-ink text-white hover:bg-black; }
+  .btn-ember { @apply bg-ember-500 text-white hover:bg-ember-600; }
+  .btn-ai { @apply bg-ai-500 text-white hover:bg-ai-600; }
+  .btn-ghost { @apply bg-white text-ink border border-line hover:border-ink; }
+  .btn-quiet { @apply text-ink-soft hover:text-ink hover:bg-white; }
+
+  .field { @apply block w-full rounded-xl border border-line bg-white px-3.5 h-11 text-sm placeholder:text-ink-faint focus:border-ink focus:outline-none; }
+  textarea.field { @apply h-auto py-3 leading-relaxed; }
+  .label { @apply block text-[13px] font-semibold text-ink mb-1.5; }
+  .hint { @apply text-xs text-ink-soft mt-1; }
+
+  .panel { @apply bg-white rounded-2xl border border-line; }
+  .chip { @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold; }
+  .container-x { @apply mx-auto w-full max-w-[1240px] px-4 sm:px-6; }
+}
+
+/* Thin, quiet scrollbars for horizontal product rails */
+.rail { scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+
+/* One orchestrated moment: the hero's product cards settle in once on page load. */
+@keyframes settle {
+  from { opacity: 0; transform: translateY(14px) rotate(var(--r, 0deg)); }
+  to { opacity: 1; transform: translateY(0) rotate(var(--r, 0deg)); }
+}
+.settle { animation: settle 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+
+@keyframes blink { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+.typing span { animation: blink 1.2s infinite both; }
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .settle, .typing span { animation: none; }
+}
